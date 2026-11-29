@@ -3,7 +3,7 @@ import { motion, useMotionValue, useReducedMotion, useSpring } from 'motion/reac
 import type { MotionValue } from 'motion/react'
 import { motionDuration, motionEase } from '../motion'
 
-const portraitUrl = '/images/profile-cutout.webp'
+const portraitUrl = '/images/profile-identity.png'
 const originalPortraitUrl = '/images/profile.jpg'
 
 type HeroPortraitProps = {
@@ -69,8 +69,8 @@ export function HeroPortrait({ sceneX, sceneY, sceneScale, sceneOpacity, pointer
           <img
             src={showFallback ? originalPortraitUrl : portraitUrl}
             alt="Portrait of Vinura Pathum Sandeepa"
-            width="1664"
-            height="1846"
+            width="1122"
+            height="1402"
             fetchPriority="high"
             decoding="async"
             onError={() => { if (!showFallback) setShowFallback(true) }}
