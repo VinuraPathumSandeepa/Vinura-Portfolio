@@ -354,6 +354,12 @@
 .project-visual--skylink-fallback { flex-direction: column; gap: 12px; color: var(--accent); background: #102b39; }
 .project-visual--skylink-fallback span { font-family: var(--serif); font-size: clamp(36px, 4vw, 60px); }
 .project-visual--skylink-fallback small { color: var(--muted); font-size: 12px; }
+.project-visual--quickbite { background: #f8f8f7; }
+.project-visual--quickbite img { object-fit: contain; }
+.project-visual--quickbite .visual-note { padding: 7px 9px; border: 1px solid rgba(255, 114, 72, .4); color: #f1f6f2; background: rgba(8, 25, 31, .92); }
+.project-visual--quickbite-fallback { flex-direction: column; gap: 10px; color: #ff916e; background: #10242d; }
+.project-visual--quickbite-fallback strong { font-family: var(--serif); font-size: clamp(32px, 4vw, 52px); font-weight: 400; }
+.project-visual--quickbite-fallback small { color: var(--muted); }
 
 /* GemoraAI case study */
 .case-study { background: var(--bg); }

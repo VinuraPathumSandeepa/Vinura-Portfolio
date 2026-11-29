@@ -28,6 +28,12 @@ function SkylinkVisual() {
   return <div className="project-visual project-visual--real project-visual--skylink"><img src="/images/projects/skylink/01-skylink-home.webp" alt="Real Skylink homepage with flight search" loading="lazy" decoding="async" onError={() => setFailed(true)} /><span className="visual-note">ACTUAL PROJECT SCREENSHOT</span></div>
 }
 
+function QuickBiteVisual() {
+  const [failed, setFailed] = useState(false)
+  if (failed) return <div className="project-visual project-visual--quickbite-fallback" role="img" aria-label="QuickBite screenshot unavailable"><strong>QuickBite</strong><small>Application screenshot unavailable</small></div>
+  return <div className="project-visual project-visual--real project-visual--quickbite"><img src="/images/projects/quickbite/customer/quickbite-1440x900-home.webp" alt="Real QuickBite customer homepage with food imagery" width="1440" height="900" loading="lazy" decoding="async" onError={() => setFailed(true)} /><span className="visual-note">ACTUAL APPLICATION SCREENSHOT</span></div>
+}
+
 type ProjectCardProps = {
   project: Project
   index: number
@@ -50,7 +56,7 @@ export function ProjectCard({ project, index, showcase = false, visualClip, cont
         viewport={{ once: true, amount: 0.16 }}
         transition={{ duration: motionDuration.section, delay: 0.08, ease: motionEase }}
       >
-        {project.id === 'gemora-ai' ? <FeaturedVisual /> : project.id === 'airline-reservation' ? <SkylinkVisual /> : <ProjectVisual variant={project.visual} />}
+        {project.id === 'gemora-ai' ? <FeaturedVisual /> : project.id === 'quickbite' ? <QuickBiteVisual /> : project.id === 'airline-reservation' ? <SkylinkVisual /> : <ProjectVisual variant={project.visual} />}
       </motion.div>
       <motion.div className="project-content" style={showcase ? { y: contentY ?? 0, opacity: contentOpacity ?? 1 } : undefined}>
         <div className="project-topline">

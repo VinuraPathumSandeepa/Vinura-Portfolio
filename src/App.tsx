@@ -5,6 +5,7 @@ import { AmbientBackground } from './components/AmbientBackground'
 import { HeroScene } from './components/HeroScene'
 import { GemoraCaseStudy } from './components/GemoraCaseStudy'
 import { SkylinkCaseStudy } from './components/SkylinkCaseStudy'
+import { QuickBiteCaseStudy } from './components/QuickBiteCaseStudy'
 import { Navbar } from './components/Navbar'
 import { ProjectShowcase } from './components/ProjectShowcase'
 import { Reveal } from './components/Reveal'
@@ -45,11 +46,11 @@ function SocialItem({ social }: { social: SocialLink }) {
 
 function App() {
   useEffect(() => {
-    if (caseStudy !== 'gemora-ai' && caseStudy !== 'skylink') setHomepageCanonical()
+    if (caseStudy !== 'gemora-ai' && caseStudy !== 'skylink' && caseStudy !== 'quickbite') setHomepageCanonical()
   }, [])
 
   useEffect(() => {
-    if (caseStudy === 'gemora-ai' || caseStudy === 'skylink') return
+    if (caseStudy === 'gemora-ai' || caseStudy === 'skylink' || caseStudy === 'quickbite') return
     // On a fresh deep link, the browser sees the hash before React has mounted its target.
     const frame = window.requestAnimationFrame(() => {
       const id = window.location.hash.slice(1)
@@ -59,12 +60,12 @@ function App() {
     return () => window.cancelAnimationFrame(frame)
   }, [])
 
-  if (caseStudy === 'gemora-ai' || caseStudy === 'skylink') {
+  if (caseStudy === 'gemora-ai' || caseStudy === 'skylink' || caseStudy === 'quickbite') {
     return (
       <div className="site-shell" id="top">
         <a className="skip-link" href="#main">Skip to content</a>
         <Navbar fromCaseStudy />
-        <main id="main" className="page-enter">{caseStudy === 'gemora-ai' ? <GemoraCaseStudy /> : <SkylinkCaseStudy />}</main>
+        <main id="main" className="page-enter">{caseStudy === 'gemora-ai' ? <GemoraCaseStudy /> : caseStudy === 'skylink' ? <SkylinkCaseStudy /> : <QuickBiteCaseStudy />}</main>
         <Footer fromCaseStudy />
       </div>
     )
