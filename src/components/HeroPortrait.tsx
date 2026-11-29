@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react'
 import type { MotionValue } from 'motion/react'
-import portraitPlaceholder from '../assets/portrait-placeholder.svg'
 import { motionDuration, motionEase } from '../motion'
 
-const portraitUrl = '/images/profile.jpg'
+const portraitUrl = '/images/profile-cutout.webp'
+const originalPortraitUrl = '/images/profile.jpg'
 
 type HeroPortraitProps = {
   sceneX?: MotionValue<string>
@@ -64,22 +64,22 @@ export function HeroPortrait({ sceneX, sceneY, sceneScale, sceneOpacity, pointer
         animate={reduceMotion ? undefined : { opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: motionDuration.portrait, delay: 0.18, ease: motionEase }}
       >
-        <motion.div className={`portrait-frame ${showFallback ? '' : 'portrait-frame--photo'}`} style={pointerEnabled ? { x: frameX, y: frameY } : undefined}>
+        <motion.div className={`portrait-frame ${showFallback ? 'portrait-frame--original' : 'portrait-frame--cutout'}`} style={pointerEnabled ? { x: frameX, y: frameY } : undefined}>
           <div className="portrait-corner portrait-corner--top" aria-hidden="true" />
           <img
-            src={showFallback ? portraitPlaceholder : portraitUrl}
-            alt={showFallback ? 'Illustrated portrait placeholder for Vinura' : 'Portrait of Vinura Pathum Sandeepa'}
-            width="832"
-            height="923"
+            src={showFallback ? originalPortraitUrl : portraitUrl}
+            alt="Portrait of Vinura Pathum Sandeepa"
+            width="1664"
+            height="1846"
             fetchPriority="high"
             decoding="async"
-            onError={() => setShowFallback(true)}
+            onError={() => { if (!showFallback) setShowFallback(true) }}
           />
           <div className="portrait-corner portrait-corner--bottom" aria-hidden="true" />
           <span className="portrait-index" aria-hidden="true">01 / VP</span>
         </motion.div>
         <div className="portrait-caption">
-          <span>{showFallback ? 'Portrait placeholder' : 'Vinura Pathum Sandeepa'}</span>
+          <span>Vinura Pathum Sandeepa</span>
           <span>Undergraduate Software Engineer / SLIIT</span>
         </div>
       </motion.div>

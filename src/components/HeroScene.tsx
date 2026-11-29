@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { ArrowDown } from 'lucide-react'
-import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'motion/react'
+import { motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react'
 import { gemoraScreenshots } from '../data/portfolio'
 import { HeroIntro } from './HeroIntro'
 import { HeroPortrait } from './HeroPortrait'
 import { useGemoraScreenshots } from './useGemoraScreenshots'
+import './IdentityHero.css'
 
 const sceneScreenshotIds = new Set(['homepage', 'seller-dashboard', 'mobile-marketplace'])
 const noScreenshotIds = new Set<string>()
@@ -16,6 +17,10 @@ export function HeroScene() {
   const [wideScreen, setWideScreen] = useState(() => window.matchMedia('(min-width: 1024px)').matches)
   const [copyInactive, setCopyInactive] = useState(false)
   const sceneEnabled = wideScreen && !reduceMotion
+  const pointerX = useMotionValue(0)
+  const pointerY = useMotionValue(0)
+  const letteringX = useSpring(pointerX, { stiffness: 110, damping: 25 })
+  const letteringY = useSpring(pointerY, { stiffness: 110, damping: 25 })
   const { available } = useGemoraScreenshots(sceneEnabled ? sceneScreenshotIds : noScreenshotIds)
   const { scrollYProgress } = useScroll({ target: trackRef, offset: ['start start', 'end end'] })
 
@@ -24,7 +29,7 @@ export function HeroScene() {
   const copyY = useTransform(scrollYProgress, [0, 0.24, 0.38], [0, 0, -50])
   const copyOpacity = useTransform(scrollYProgress, [0, 0.24, 0.33, 0.37], [1, 1, 0.06, 0])
   const headlineClip = useTransform(scrollYProgress, [0, 0.27, 0.37], ['inset(0% 0% 0% 0%)', 'inset(0% 0% 0% 0%)', 'inset(0% 0% 100% 0%)'])
-  const portraitX = useTransform(scrollYProgress, [0, 0.2, 0.54, 0.76, 1], ['0vw', '0vw', '-13vw', '-13vw', '-16vw'])
+  const portraitX = useTransform(scrollYProgress, [0, 0.2, 0.54, 0.76, 1], ['0vw', '0vw', '12vw', '12vw', '10vw'])
   const portraitY = useTransform(scrollYProgress, [0, 0.2, 0.54, 0.76, 1], ['0vh', '0vh', '-5vh', '-5vh', '-9vh'])
   const portraitScale = useTransform(scrollYProgress, [0, 0.2, 0.54, 0.76, 1], [1, 1, 0.78, 0.78, 0.65])
   const portraitOpacity = useTransform(scrollYProgress, [0, 0.77, 0.9, 1], [1, 1, 0.55, 0])
@@ -37,6 +42,19 @@ export function HeroScene() {
   const supportingX = useTransform(scrollYProgress, [0.28, 0.56, 0.78, 1], [130, 0, 0, 60])
   const mobileY = useTransform(scrollYProgress, [0.28, 0.56, 0.78, 1], [125, 0, 0, 40])
   const progressScale = useTransform(scrollYProgress, [0, 1], [0, 1])
+  const nameReveal = useTransform(scrollYProgress, [0, 0.16, 0.25, 0.35], [0.84, 0.84, 1, 1])
+
+  function handlePointerMove(event: PointerEvent<HTMLDivElement>) {
+    if (!sceneEnabled || event.pointerType !== 'mouse' || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
+    const bounds = event.currentTarget.getBoundingClientRect()
+    pointerX.set(((event.clientX - bounds.left) / bounds.width - 0.5) * -10)
+    pointerY.set(((event.clientY - bounds.top) / bounds.height - 0.5) * -7)
+  }
+
+  function resetPointer() {
+    pointerX.set(0)
+    pointerY.set(0)
+  }
 
   useMotionValueEvent(scrollYProgress, 'change', (progress) => {
     const nextInactive = progress >= 0.38
@@ -58,8 +76,8 @@ export function HeroScene() {
   const mobile = gemoraScreenshots.find((item) => item.id === 'mobile-marketplace')
 
   return (
-    <section className={`hero-track ${sceneEnabled ? 'hero-track--cinematic' : ''}`} aria-labelledby="hero-title" ref={trackRef}>
-      <div className="hero hero-stage section-shell">
+    <section className={`hero-track hero-track--identity ${sceneEnabled ? 'hero-track--cinematic' : ''}`} aria-labelledby="hero-title" ref={trackRef}>
+      <div className="hero hero-stage hero-identity-stage section-shell" onPointerMove={handlePointerMove} onPointerLeave={resetPointer}>
         {sceneEnabled && (
           <>
             <motion.div className="hero-scene-backdrop" style={{ opacity: backdropOpacity }} aria-hidden="true">
@@ -76,7 +94,14 @@ export function HeroScene() {
             </motion.div>
           </>
         )}
-        <HeroIntro sceneX={sceneEnabled ? copyX : undefined} sceneY={sceneEnabled ? copyY : undefined} sceneOpacity={sceneEnabled ? copyOpacity : undefined} headlineClip={sceneEnabled ? headlineClip : undefined} sceneInactive={sceneEnabled && copyInactive} />
+        <motion.div className="identity-background-name" style={sceneEnabled ? { opacity: copyOpacity, x: letteringX, y: letteringY } : undefined} aria-hidden="true">
+          <span>PATHUM</span><span>SANDEEPA</span>
+        </motion.div>
+        <motion.div className="identity-side-note" style={sceneEnabled ? { opacity: copyOpacity } : undefined} aria-hidden="true">
+          <span>SLIIT / SOFTWARE ENGINEERING</span>
+          <strong>BACKEND<br />FULL-STACK<br />AI-ASSISTED SOFTWARE</strong>
+        </motion.div>
+        <HeroIntro sceneX={sceneEnabled ? copyX : undefined} sceneY={sceneEnabled ? copyY : undefined} sceneOpacity={sceneEnabled ? copyOpacity : undefined} headlineClip={sceneEnabled ? headlineClip : undefined} nameReveal={sceneEnabled ? nameReveal : undefined} sceneInactive={sceneEnabled && copyInactive} />
         <HeroPortrait sceneX={sceneEnabled ? portraitX : undefined} sceneY={sceneEnabled ? portraitY : undefined} sceneScale={sceneEnabled ? portraitScale : undefined} sceneOpacity={sceneEnabled ? portraitOpacity : undefined} pointerEnabled={sceneEnabled} />
         <a className="scroll-cue" href="#about" aria-label="Scroll to about section"><span>Scroll to explore</span><ArrowDown size={16} aria-hidden="true" /></a>
         {sceneEnabled && <motion.span className="hero-handoff" style={{ scaleX: progressScale }} aria-hidden="true" />}
