@@ -9,6 +9,10 @@ const caseStudies = {
     title: 'Skylink Case Study | Vinura Pathum Sandeepa',
     description: 'Explore Vinura Pathum Sandeepa’s Booking and Payment work in Skylink, a collaborative airline reservation project, through real application screenshots.',
   },
+  quickbite: {
+    title: 'QuickBite Food Delivery System | Vinura Pathum Sandeepa',
+    description: 'Explore QuickBite, an individual full-stack food delivery project featuring React, Spring Boot, customer ordering, admin management and delivery workflows.',
+  },
 } as const
 
 function setMeta(selector: string, content: string) {
