@@ -37,7 +37,7 @@
   gap: .01em;
   overflow: hidden;
   pointer-events: none;
-  color: rgba(225, 238, 233, .095);
+  color: rgba(225, 238, 233, .14);
   font-family: var(--serif);
   font-size: clamp(110px, 13vw, 192px);
   font-weight: 400;
@@ -48,13 +48,13 @@
 }
 .hero-track--identity .identity-background-name span:last-child {
   color: transparent;
-  -webkit-text-stroke: 1px rgba(194, 225, 215, .32);
+  -webkit-text-stroke: 1px rgba(194, 225, 215, .4);
 }
 .hero-track--identity .hero-art {
   position: absolute;
   z-index: 3;
   bottom: -18svh;
-  left: 50%;
+  left: calc(50% + clamp(20px, 2vw, 36px));
   width: min(64vw, calc((100svh - 116px) * 1.05));
   max-width: none;
   translate: -50% 0;
@@ -69,8 +69,8 @@
   z-index: -1;
   inset: 17% 5% 10%;
   pointer-events: none;
-  background: radial-gradient(ellipse at 50% 52%, rgba(49, 137, 129, .27), rgba(35, 103, 102, .12) 51%, transparent 73%);
-  filter: blur(22px);
+  background: radial-gradient(ellipse 36% 52% at 24% 54%, rgba(65, 166, 153, .25), transparent 78%), radial-gradient(ellipse 36% 52% at 76% 54%, rgba(65, 166, 153, .25), transparent 78%);
+  filter: blur(18px);
 }
 .hero-track--identity .portrait-frame {
   aspect-ratio: 1122 / 1402;
@@ -88,7 +88,9 @@
   height: 100%;
   object-fit: contain;
   object-position: center bottom;
-  filter: drop-shadow(0 14px 28px rgba(2, 11, 16, .32));
+  filter: drop-shadow(-7px 0 13px rgba(69, 174, 159, .13)) drop-shadow(7px 0 13px rgba(69, 174, 159, .13)) drop-shadow(0 14px 28px rgba(2, 11, 16, .28));
+  -webkit-mask-image: linear-gradient(to bottom, #000 0 68%, rgba(0, 0, 0, .92) 72%, transparent 84%);
+  mask-image: linear-gradient(to bottom, #000 0 68%, rgba(0, 0, 0, .92) 72%, transparent 84%);
 }
 .hero-track--identity .portrait-frame--original {
   overflow: hidden;
@@ -156,9 +158,9 @@
   padding-bottom: .09em;
   margin-bottom: -.09em;
   color: #f0f3ee;
-  font-size: clamp(104px, 13.3vw, 188px);
-  letter-spacing: -.095em;
-  line-height: .89;
+  font-size: clamp(104px, 13vw, 184px);
+  letter-spacing: -.078em;
+  line-height: .91;
   white-space: nowrap;
   text-shadow: 0 10px 30px rgba(4, 17, 24, .27);
 }
@@ -202,22 +204,24 @@
 
 @media (min-width: 761px) and (max-width: 1023px) {
   .hero-track--identity .hero-identity-stage { min-height: 900px; }
-  .hero-track--identity .hero-art { bottom: -2px; width: min(62vw, 650px); }
+  .hero-track--identity .hero-art { bottom: -2px; left: calc(50% + 17px); width: min(62vw, 650px); }
   .hero-track--identity .identity-background-name { font-size: clamp(100px, 13vw, 140px); }
   .hero-track--identity .identity-side-note { right: 0; width: 165px; }
   .hero-track--identity .identity-first-name { font-size: clamp(105px, 13vw, 145px); }
 }
 
 @media (max-width: 760px) {
-  .hero-track--identity .hero-identity-stage { min-height: max(790px, calc(100svh - 68px)); }
+  .hero-track--identity .hero-identity-stage { min-height: max(765px, calc(100svh - 68px)); }
   .hero-track--identity .hero-art {
     top: 8px;
     bottom: auto;
+    left: calc(50% + 15px);
     width: min(105vw, 430px);
   }
   .hero-track--identity .identity-background-name {
     inset: 120px -20px auto;
     gap: 5px;
+    color: rgba(225, 238, 233, .11);
     font-size: clamp(53px, 16vw, 84px);
     line-height: .9;
   }
@@ -238,6 +242,13 @@
   .hero-track--identity .hero-art { width: 105vw; }
   .hero-track--identity .identity-first-name { font-size: 18.9vw; }
   .hero-track--identity .identity-bottomline { bottom: 105px; }
+}
+
+@media (max-width: 1023px) {
+  .hero-track--identity .portrait-frame img {
+    -webkit-mask-image: linear-gradient(to bottom, #000 0 78%, rgba(0, 0, 0, .82) 86%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0 78%, rgba(0, 0, 0, .82) 86%, transparent 100%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
