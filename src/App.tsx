@@ -1,19 +1,20 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect } from 'react'
 import { ArrowUpRight, BriefcaseBusiness, Code2, Download } from 'lucide-react'
 import { ContactLead } from './components/ContactLead'
 import { AmbientBackground } from './components/AmbientBackground'
 import { HeroScene } from './components/HeroScene'
-import { GemoraCaseStudy } from './components/GemoraCaseStudy'
-import { SkylinkCaseStudy } from './components/SkylinkCaseStudy'
-import { QuickBiteCaseStudy } from './components/QuickBiteCaseStudy'
 import { Navbar } from './components/Navbar'
 import { ProjectShowcase } from './components/ProjectShowcase'
 import { Reveal } from './components/Reveal'
 import { SectionHeading } from './components/SectionHeading'
 import { TechStack } from './components/TechStack'
 import { resumeUrl, socialLinks, type SocialLink } from './data/portfolio'
-import { setHomepageCanonical } from './seo'
+import { setCaseStudyMetadata, setHomepageCanonical } from './seo'
 import './App.css'
+
+const GemoraCaseStudy = lazy(() => import('./components/GemoraCaseStudy').then(({ GemoraCaseStudy }) => ({ default: GemoraCaseStudy })))
+const SkylinkCaseStudy = lazy(() => import('./components/SkylinkCaseStudy').then(({ SkylinkCaseStudy }) => ({ default: SkylinkCaseStudy })))
+const QuickBiteCaseStudy = lazy(() => import('./components/QuickBiteCaseStudy').then(({ QuickBiteCaseStudy }) => ({ default: QuickBiteCaseStudy })))
 
 const socialIcons = {
   github: Code2,
@@ -45,8 +46,9 @@ function SocialItem({ social }: { social: SocialLink }) {
 }
 
 function App() {
-  useEffect(() => {
-    if (caseStudy !== 'gemora-ai' && caseStudy !== 'skylink' && caseStudy !== 'quickbite') setHomepageCanonical()
+  useLayoutEffect(() => {
+    if (caseStudy === 'gemora-ai' || caseStudy === 'skylink' || caseStudy === 'quickbite') setCaseStudyMetadata(caseStudy)
+    else setHomepageCanonical()
   }, [])
 
   useEffect(() => {
@@ -65,7 +67,11 @@ function App() {
       <div className="site-shell" id="top">
         <a className="skip-link" href="#main">Skip to content</a>
         <Navbar fromCaseStudy />
-        <main id="main" className="page-enter">{caseStudy === 'gemora-ai' ? <GemoraCaseStudy /> : caseStudy === 'skylink' ? <SkylinkCaseStudy /> : <QuickBiteCaseStudy />}</main>
+        <main id="main" className="page-enter">
+          <Suspense fallback={<div className="case-loading" role="status" aria-live="polite">Loading {caseStudy === 'gemora-ai' ? 'GemoraAI' : caseStudy === 'skylink' ? 'Skylink' : 'QuickBite'} case study…</div>}>
+            {caseStudy === 'gemora-ai' ? <GemoraCaseStudy /> : caseStudy === 'skylink' ? <SkylinkCaseStudy /> : <QuickBiteCaseStudy />}
+          </Suspense>
+        </main>
         <Footer fromCaseStudy />
       </div>
     )

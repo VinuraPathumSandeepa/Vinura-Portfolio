@@ -362,6 +362,7 @@
 .project-visual--quickbite-fallback small { color: var(--muted); }
 
 /* GemoraAI case study */
+.case-loading { display: grid; place-items: center; min-height: calc(100svh - 82px); padding: 32px; color: var(--muted); background: var(--bg); font-size: 14px; letter-spacing: .04em; text-align: center; }
 .case-study { background: var(--bg); }
 .case-hero { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(45px, 6vw, 100px); align-items: center; min-height: 660px; padding-block: 72px 96px; }
 .case-back-link { display: inline-flex; align-items: center; gap: 9px; color: var(--accent); font-size: 12px; font-weight: 650; text-decoration: none; }
@@ -590,6 +591,7 @@ a.social-link:hover { color: var(--accent); }
   :root { --header-height: 68px; }
   .section-shell { width: min(100% - 40px, 640px); }
   .site-header { height: 68px; }
+  .case-loading { min-height: calc(100svh - 68px); }
   .brand small { font-size: 9px; }
   .menu-toggle { display: inline-flex; }
   .nav-links { position: absolute; top: 68px; right: 0; left: 0; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 14px 20px 20px; border-bottom: 1px solid var(--line); background: #0b1d25; box-shadow: 0 22px 25px rgba(0,0,0,.22); }
