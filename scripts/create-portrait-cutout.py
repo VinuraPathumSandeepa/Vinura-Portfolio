@@ -42,6 +42,24 @@ core = np.array([
 ], np.int32)
 cv2.fillPoly(mask, [core], cv2.GC_FGD)
 
+# GrabCut can mistake the warm ears and fine hair boundary for the similarly
+# colored room. Mark their safe interiors as definite foreground by hand.
+hair_core = np.array([
+    [421, 98], [450, 103], [486, 115], [511, 134], [529, 162],
+    [512, 175], [478, 154], [427, 143], [383, 151], [349, 176],
+    [331, 160], [350, 130], [382, 109],
+], np.int32)
+left_ear = np.array([
+    [309, 251], [303, 255], [304, 279], [310, 299],
+    [318, 314], [323, 297], [317, 264],
+], np.int32)
+right_ear = np.array([
+    [553, 252], [562, 252], [568, 259], [567, 284],
+    [561, 305], [553, 316], [547, 298], [548, 264],
+], np.int32)
+for contour in (hair_core, left_ear, right_ear):
+    cv2.fillPoly(mask, [contour], cv2.GC_FGD)
+
 background = np.zeros((1, 65), np.float64)
 foreground = np.zeros((1, 65), np.float64)
 cv2.grabCut(image, mask, None, background, foreground, 8, cv2.GC_INIT_WITH_MASK)
@@ -53,6 +71,30 @@ if components > 1:
     largest = 1 + np.argmax(stats[1:, cv2.CC_STAT_AREA])
     alpha = np.where(labels == largest, 255, 0).astype(np.uint8)
 alpha = cv2.morphologyEx(alpha, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
+
+# Trace the outer ear rims against the source photograph. Their skin tones are
+# too close to the room for GrabCut alone to retain them consistently.
+ear_outlines = (
+    np.array([
+        [310, 247], [299, 245], [294, 251], [294, 266], [298, 284],
+        [305, 304], [314, 321], [322, 332], [329, 326], [322, 295],
+        [320, 264], [322, 248],
+    ], np.int32),
+    np.array([
+        [551, 249], [567, 245], [575, 250], [577, 263], [575, 283],
+        [570, 303], [563, 321], [553, 334], [546, 325], [549, 293],
+        [550, 266],
+    ], np.int32),
+)
+for contour in ear_outlines:
+    cv2.fillPoly(alpha, [contour], 255)
+
+# Restore one source pixel around the head and ears only. This keeps the
+# original antialiased outline without expanding the suit or room boundary.
+head_zone = np.zeros_like(alpha)
+head_zone[78:421, 286:590] = 255
+head_extension = cv2.dilate(alpha, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3)))
+alpha = np.where(head_zone > 0, np.maximum(alpha, head_extension), alpha).astype(np.uint8)
 
 portrait = Image.open(SOURCE).convert("RGBA")
 portrait.putalpha(Image.fromarray(alpha).filter(ImageFilter.GaussianBlur(0.7)))
