@@ -1,6 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useState } from 'react'
 import { ArrowUpRight, BriefcaseBusiness, Code2, Download } from 'lucide-react'
 import { ContactLead } from './components/ContactLead'
+import { ContactForm } from './components/ContactForm'
 import { AmbientBackground } from './components/AmbientBackground'
 import { CinematicPreloader } from './components/CinematicPreloader'
 import { HeroScene } from './components/HeroScene'
@@ -138,15 +139,18 @@ function App() {
 
         <section className="section section--contact" id="contact" aria-labelledby="contact-title">
           <div className="section-shell contact-grid">
-            <ContactLead />
-            <Reveal className="contact-aside" delay={0.12}>
-              {hasSocialLinks && <><p className="aside-label">FIND ME ONLINE</p><div className="social-list">{socialLinks.map((social) => <SocialItem social={social} key={social.id} />)}</div></>}
-              <div className={`resume-block ${hasSocialLinks ? '' : 'resume-block--solo'}`}>
-                <p className="aside-label">RÉSUMÉ</p>
-                {resumeUrl ? <a className="resume-button resume-button--active" href={resumeUrl} download="Vinura_Pathum_Sandeepa_Resume.pdf" aria-label="Download CV"><Download size={18} aria-hidden="true" /> Download CV</a> : <button className="resume-button" type="button" disabled title="Add your resume PDF to enable this download" aria-label="Download CV"><Download size={18} aria-hidden="true" /> Download CV</button>}
-                {!resumeUrl && <p>Available once a résumé PDF is added.</p>}
-              </div>
-            </Reveal>
+            <div className="contact-info">
+              <ContactLead />
+              <Reveal className="contact-aside" delay={0.12}>
+                {hasSocialLinks && <><p className="aside-label">FIND ME ONLINE</p><div className="social-list">{socialLinks.map((social) => <SocialItem social={social} key={social.id} />)}</div></>}
+                <div className={`resume-block ${hasSocialLinks ? '' : 'resume-block--solo'}`}>
+                  <p className="aside-label">RÉSUMÉ</p>
+                  {resumeUrl ? <a className="resume-button resume-button--active" href={resumeUrl} download="Vinura_Pathum_Sandeepa_Resume.pdf" aria-label="Download CV"><Download size={18} aria-hidden="true" /> Download CV</a> : <button className="resume-button" type="button" disabled title="Add your resume PDF to enable this download" aria-label="Download CV"><Download size={18} aria-hidden="true" /> Download CV</button>}
+                  {!resumeUrl && <p>Available once a résumé PDF is added.</p>}
+                </div>
+              </Reveal>
+            </div>
+            <ContactForm />
           </div>
         </section>
       </main>

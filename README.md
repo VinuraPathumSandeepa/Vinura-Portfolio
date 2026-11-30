@@ -18,9 +18,15 @@ npm run build
 npm run lint
 ```
 
+## Direct contact form
+
+The contact section uses [Web3Forms](https://docs.web3forms.com/getting-started/api-reference) to deliver messages without opening an email app. Obtain your own access key, copy `.env.example` to `.env.local`, and set `VITE_WEB3FORMS_ACCESS_KEY`. The `.env.local` file is ignored by Git. The access key is included in client-side code, so use only the Web3Forms access key here, never a private email credential.
+
+In Vercel, add `VITE_WEB3FORMS_ACCESS_KEY` under the project's Environment Variables for Production and Preview, then redeploy. Enable hCaptcha for the form in the Web3Forms dashboard; the form loads Web3Forms' CAPTCHA script only when the Contact section approaches the viewport. Until a real key is configured, the send action is disabled and the email link remains available. For local UI testing without sending email, start the Vite development server with `VITE_WEB3FORMS_ACCESS_KEY=local-qa-mock`; `qa-fail@example.test` simulates a failed submission. This mock works only in development and must not be used as a Vercel key.
+
 ## Content and links
 
-- **Portrait:** The hero uses `public/images/profile.jpg`. If it cannot load, `src/components/HeroPortrait.tsx` displays the original illustration.
+- **Portrait:** The hero uses `public/images/profile-identity.png`, falls back to `public/images/profile.jpg`, and shows a neutral VP placeholder only if both files fail to load.
 - **Project destinations:** Set each `repositoryUrl` or `demoUrl` in `src/data/portfolio.ts` to a verified URL. GemoraAI's deployed website, APK path, and case-study link are configured there. Unset project links are hidden.
 - **Social profiles:** Set the `url` for GitHub, LinkedIn, and Portfolio in `src/data/portfolio.ts`. Unset links are hidden.
 - **Résumé:** The download points to `public/resume.pdf` through `resumeUrl` in `src/data/portfolio.ts`.
