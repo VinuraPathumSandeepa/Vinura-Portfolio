@@ -92,6 +92,8 @@
   -webkit-mask-image: linear-gradient(to bottom, #000 0 68%, rgba(0, 0, 0, .92) 72%, transparent 84%);
   mask-image: linear-gradient(to bottom, #000 0 68%, rgba(0, 0, 0, .92) 72%, transparent 84%);
 }
+.hero-track--identity .portrait-frame--loading img { opacity: 0; }
+.hero-track--identity .portrait-image-fallback { display: grid; place-items: center; width: 100%; height: 100%; color: var(--accent); font-size: clamp(70px, 10vw, 140px); font-weight: 700; letter-spacing: -.1em; }
 .hero-track--identity .portrait-frame--original {
   overflow: hidden;
   border-radius: 48% 48% 3px 3px;

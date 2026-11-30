@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useLayoutEffect, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useState } from 'react'
 import { ArrowUpRight, BriefcaseBusiness, Code2, Download } from 'lucide-react'
 import { ContactLead } from './components/ContactLead'
 import { AmbientBackground } from './components/AmbientBackground'
@@ -29,6 +29,7 @@ const caseStudy = new URLSearchParams(window.location.search).get('case-study')
 const introSessionKey = 'vinura-intro-seen'
 
 function hasSeenIntro() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true
   try { return sessionStorage.getItem(introSessionKey) === '1' } catch { return true }
 }
 
@@ -53,25 +54,11 @@ function SocialItem({ social }: { social: SocialLink }) {
 
 function App() {
   const [introReady, setIntroReady] = useState(() => Boolean(caseStudy) || hasSeenIntro())
+  const finishIntro = useCallback(() => setIntroReady(true), [])
 
   useEffect(() => {
-    if (caseStudy) {
-      try { sessionStorage.setItem(introSessionKey, '1') } catch { /* Storage may be unavailable. */ }
-      return
-    }
-    if (introReady) return
-
     try { sessionStorage.setItem(introSessionKey, '1') } catch { /* The fail-safe still reveals the page. */ }
-    let active = true
-    const reveal = () => { if (active) setIntroReady(true) }
-    const failSafe = window.setTimeout(reveal, 2500)
-    const portrait = document.querySelector<HTMLImageElement>('.hero-track--identity .portrait-frame img')
-    const portraitReady = portrait?.decode().catch(() => undefined) ?? Promise.resolve()
-    const fontsReady = document.fonts?.ready ?? Promise.resolve()
-    Promise.all([portraitReady, fontsReady]).then(() => window.requestAnimationFrame(reveal))
-
-    return () => { active = false; window.clearTimeout(failSafe) }
-  }, [introReady])
+  }, [])
 
   useLayoutEffect(() => {
     if (caseStudy === 'gemora-ai' || caseStudy === 'skylink' || caseStudy === 'quickbite') setCaseStudyMetadata(caseStudy)
@@ -106,7 +93,7 @@ function App() {
 
   return (
     <div className="site-shell" id="top">
-      <CinematicPreloader visible={!introReady} />
+      <CinematicPreloader visible={!introReady} onComplete={finishIntro} />
       <AmbientBackground />
       <a className="skip-link" href="#main">Skip to content</a>
       <Navbar />
