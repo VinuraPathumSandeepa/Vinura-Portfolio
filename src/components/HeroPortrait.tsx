@@ -7,6 +7,7 @@ const portraitUrl = '/images/profile-identity.png'
 const originalPortraitUrl = '/images/profile.jpg'
 
 type HeroPortraitProps = {
+  entranceReady?: boolean
   sceneX?: MotionValue<string>
   sceneY?: MotionValue<string>
   sceneScale?: MotionValue<number>
@@ -14,7 +15,7 @@ type HeroPortraitProps = {
   pointerEnabled?: boolean
 }
 
-export function HeroPortrait({ sceneX, sceneY, sceneScale, sceneOpacity, pointerEnabled = false }: HeroPortraitProps) {
+export function HeroPortrait({ entranceReady = true, sceneX, sceneY, sceneScale, sceneOpacity, pointerEnabled = false }: HeroPortraitProps) {
   const [showFallback, setShowFallback] = useState(false)
   const reduceMotion = useReducedMotion()
   const pointerBounds = useRef<DOMRect | null>(null)
@@ -61,7 +62,7 @@ export function HeroPortrait({ sceneX, sceneY, sceneScale, sceneOpacity, pointer
       <motion.div
         className="hero-art-entrance"
         initial={reduceMotion ? false : { opacity: 0, scale: 0.975, y: 12 }}
-        animate={reduceMotion ? undefined : { opacity: 1, scale: 1, y: 0 }}
+        animate={reduceMotion ? undefined : entranceReady ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.975, y: 12 }}
         transition={{ duration: motionDuration.portrait, delay: 0.18, ease: motionEase }}
       >
         <motion.div className={`portrait-frame ${showFallback ? 'portrait-frame--original' : 'portrait-frame--cutout'}`} style={pointerEnabled ? { x: frameX, y: frameY } : undefined}>

@@ -1,0 +1,43 @@
+.cinematic-preloader {
+  position: fixed;
+  z-index: 90;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+  background: #091820;
+}
+.cinematic-preloader__center { display: grid; justify-items: center; gap: 14px; }
+.cinematic-preloader__brand {
+  color: #e9eeeb;
+  font-size: clamp(72px, 10vw, 124px);
+  font-weight: 700;
+  letter-spacing: -.1em;
+  line-height: 1;
+  animation: preloader-brand-enter .7s cubic-bezier(.22, 1, .36, 1) both;
+}
+.cinematic-preloader__brand span { color: #85ddc6; }
+.cinematic-preloader__caption { color: #9cb7b1; font-size: 9px; font-weight: 650; letter-spacing: .26em; }
+.cinematic-preloader__progress {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  overflow: hidden;
+  background: rgba(133, 221, 198, .13);
+}
+.cinematic-preloader__progress span {
+  display: block;
+  width: 32%;
+  height: 100%;
+  background: #85ddc6;
+  animation: preloader-progress 1.15s ease-in-out infinite;
+}
+@keyframes preloader-brand-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes preloader-progress { from { transform: translateX(-110%); } to { transform: translateX(320%); } }
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-preloader__brand, .cinematic-preloader__progress span { animation: none; }
+  .cinematic-preloader__progress span { width: 100%; }
+}

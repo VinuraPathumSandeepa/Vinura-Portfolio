@@ -1,7 +1,8 @@
-import { lazy, Suspense, useEffect, useLayoutEffect } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useState } from 'react'
 import { ArrowUpRight, BriefcaseBusiness, Code2, Download } from 'lucide-react'
 import { ContactLead } from './components/ContactLead'
 import { AmbientBackground } from './components/AmbientBackground'
+import { CinematicPreloader } from './components/CinematicPreloader'
 import { HeroScene } from './components/HeroScene'
 import { Navbar } from './components/Navbar'
 import { ProjectShowcase } from './components/ProjectShowcase'
@@ -25,6 +26,11 @@ const socialIcons = {
 const currentYear = new Date().getFullYear()
 const hasSocialLinks = socialLinks.some((social) => Boolean(social.url))
 const caseStudy = new URLSearchParams(window.location.search).get('case-study')
+const introSessionKey = 'vinura-intro-seen'
+
+function hasSeenIntro() {
+  try { return sessionStorage.getItem(introSessionKey) === '1' } catch { return true }
+}
 
 function Footer({ fromCaseStudy = false }: { fromCaseStudy?: boolean }) {
   const topHref = fromCaseStudy ? '/#top' : '#top'
@@ -46,6 +52,27 @@ function SocialItem({ social }: { social: SocialLink }) {
 }
 
 function App() {
+  const [introReady, setIntroReady] = useState(() => Boolean(caseStudy) || hasSeenIntro())
+
+  useEffect(() => {
+    if (caseStudy) {
+      try { sessionStorage.setItem(introSessionKey, '1') } catch { /* Storage may be unavailable. */ }
+      return
+    }
+    if (introReady) return
+
+    try { sessionStorage.setItem(introSessionKey, '1') } catch { /* The fail-safe still reveals the page. */ }
+    let active = true
+    const reveal = () => { if (active) setIntroReady(true) }
+    const failSafe = window.setTimeout(reveal, 2500)
+    const portrait = document.querySelector<HTMLImageElement>('.hero-track--identity .portrait-frame img')
+    const portraitReady = portrait?.decode().catch(() => undefined) ?? Promise.resolve()
+    const fontsReady = document.fonts?.ready ?? Promise.resolve()
+    Promise.all([portraitReady, fontsReady]).then(() => window.requestAnimationFrame(reveal))
+
+    return () => { active = false; window.clearTimeout(failSafe) }
+  }, [introReady])
+
   useLayoutEffect(() => {
     if (caseStudy === 'gemora-ai' || caseStudy === 'skylink' || caseStudy === 'quickbite') setCaseStudyMetadata(caseStudy)
     else setHomepageCanonical()
@@ -79,12 +106,13 @@ function App() {
 
   return (
     <div className="site-shell" id="top">
+      <CinematicPreloader visible={!introReady} />
       <AmbientBackground />
       <a className="skip-link" href="#main">Skip to content</a>
       <Navbar />
 
       <main id="main" className="page-enter">
-        <HeroScene />
+        <HeroScene entranceReady={introReady} />
 
         <section className="section section--about" id="about" aria-labelledby="about-title">
           <div className="section-shell about-grid">

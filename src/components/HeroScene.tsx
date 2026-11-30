@@ -10,7 +10,7 @@ import './IdentityHero.css'
 const sceneScreenshotIds = new Set(['homepage', 'seller-dashboard', 'mobile-marketplace'])
 const noScreenshotIds = new Set<string>()
 
-export function HeroScene() {
+export function HeroScene({ entranceReady = true }: { entranceReady?: boolean }) {
   const trackRef = useRef<HTMLElement>(null)
   const copyInactiveRef = useRef(false)
   const reduceMotion = useReducedMotion()
@@ -94,15 +94,15 @@ export function HeroScene() {
             </motion.div>
           </>
         )}
-        <motion.div className="identity-background-name" style={sceneEnabled ? { opacity: copyOpacity, x: letteringX, y: letteringY } : undefined} aria-hidden="true">
+        <motion.div key={sceneEnabled ? 'scroll-name' : 'static-name'} className="identity-background-name" style={sceneEnabled ? { opacity: copyOpacity, x: letteringX, y: letteringY } : undefined} aria-hidden="true">
           <span>PATHUM</span><span>SANDEEPA</span>
         </motion.div>
         <motion.div className="identity-side-note" style={sceneEnabled ? { opacity: copyOpacity } : undefined} aria-hidden="true">
           <span>SLIIT / SOFTWARE ENGINEERING</span>
           <strong>BACKEND<br />FULL-STACK<br />AI-ASSISTED SOFTWARE</strong>
         </motion.div>
-        <HeroIntro sceneX={sceneEnabled ? copyX : undefined} sceneY={sceneEnabled ? copyY : undefined} sceneOpacity={sceneEnabled ? copyOpacity : undefined} headlineClip={sceneEnabled ? headlineClip : undefined} nameReveal={sceneEnabled ? nameReveal : undefined} sceneInactive={sceneEnabled && copyInactive} />
-        <HeroPortrait sceneX={sceneEnabled ? portraitX : undefined} sceneY={sceneEnabled ? portraitY : undefined} sceneScale={sceneEnabled ? portraitScale : undefined} sceneOpacity={sceneEnabled ? portraitOpacity : undefined} pointerEnabled={sceneEnabled} />
+        <HeroIntro key={sceneEnabled ? 'scroll-copy' : 'static-copy'} entranceReady={entranceReady} sceneX={sceneEnabled ? copyX : undefined} sceneY={sceneEnabled ? copyY : undefined} sceneOpacity={sceneEnabled ? copyOpacity : undefined} headlineClip={sceneEnabled ? headlineClip : undefined} nameReveal={sceneEnabled ? nameReveal : undefined} sceneInactive={sceneEnabled && copyInactive} />
+        <HeroPortrait key={sceneEnabled ? 'scroll-portrait' : 'static-portrait'} entranceReady={entranceReady} sceneX={sceneEnabled ? portraitX : undefined} sceneY={sceneEnabled ? portraitY : undefined} sceneScale={sceneEnabled ? portraitScale : undefined} sceneOpacity={sceneEnabled ? portraitOpacity : undefined} pointerEnabled={sceneEnabled} />
         <a className="scroll-cue" href="#about" aria-label="Scroll to about section"><span>Scroll to explore</span><ArrowDown size={16} aria-hidden="true" /></a>
         {sceneEnabled && <motion.span className="hero-handoff" style={{ scaleX: progressScale }} aria-hidden="true" />}
       </div>

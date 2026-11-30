@@ -4,6 +4,7 @@ import type { MotionValue } from 'motion/react'
 import { motionDuration, motionEase } from '../motion'
 
 type HeroIntroProps = {
+  entranceReady?: boolean
   sceneX?: MotionValue<number>
   sceneY?: MotionValue<number>
   sceneOpacity?: MotionValue<number>
@@ -12,16 +13,16 @@ type HeroIntroProps = {
   sceneInactive?: boolean
 }
 
-export function HeroIntro({ sceneX, sceneY, sceneOpacity, headlineClip, nameReveal, sceneInactive = false }: HeroIntroProps) {
+export function HeroIntro({ entranceReady = true, sceneX, sceneY, sceneOpacity, headlineClip, nameReveal, sceneInactive = false }: HeroIntroProps) {
   const reduceMotion = useReducedMotion()
   const fadeUp = (delay: number) => reduceMotion ? {} : {
     initial: { opacity: 0, y: 12 },
-    animate: { opacity: 1, y: 0 },
+    animate: entranceReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 },
     transition: { duration: motionDuration.detail, delay, ease: motionEase },
   }
   const revealLine = (delay: number) => reduceMotion ? {} : {
     initial: { opacity: 0, y: '105%' },
-    animate: { opacity: 1, y: '0%' },
+    animate: entranceReady ? { opacity: 1, y: '0%' } : { opacity: 0, y: '105%' },
     transition: { duration: motionDuration.heroLine, delay, ease: motionEase },
   }
 
@@ -37,7 +38,7 @@ export function HeroIntro({ sceneX, sceneY, sceneOpacity, headlineClip, nameReve
           className="identity-full-name"
           style={{ opacity: nameReveal ?? 1 }}
           initial={reduceMotion ? false : { y: 12 }}
-          animate={reduceMotion ? undefined : { y: 0 }}
+          animate={reduceMotion ? undefined : { y: entranceReady ? 0 : 12 }}
           transition={{ duration: motionDuration.detail, delay: 0.3, ease: motionEase }}
         >PATHUM SANDEEPA</motion.span>
       </motion.h1>
