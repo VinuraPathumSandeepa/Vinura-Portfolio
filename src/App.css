@@ -356,6 +356,14 @@
 .project-visual--quickbite-fallback { flex-direction: column; gap: 10px; color: #ff916e; background: #10242d; }
 .project-visual--quickbite-fallback strong { font-family: var(--serif); font-size: clamp(32px, 4vw, 52px); font-weight: 400; }
 .project-visual--quickbite-fallback small { color: var(--muted); }
+.project-visual--nova { flex-direction: column; gap: 8px; padding: 20px; color: var(--accent); background: radial-gradient(circle at 50% 54%, rgba(68, 135, 119, .27), transparent 66%), #0b212b; }
+.project-visual--nova > strong { font-family: var(--serif); font-size: clamp(36px, 4vw, 58px); font-weight: 400; }
+.project-visual--nova > small { color: var(--muted); }
+.nova-card-phones { display: flex; align-items: center; justify-content: center; gap: clamp(7px, 1.2vw, 17px); width: 100%; height: 100%; padding: 8px 8px 25px; }
+.nova-card-phones img { display: block; width: min(24%, 132px); height: auto; max-height: 100%; border: 3px solid #1a323b; border-radius: 15px; object-fit: contain; background: white; box-shadow: 0 15px 28px rgba(0, 0, 0, .34); }
+.nova-card-phones img:nth-child(2) { width: min(28%, 152px); transform: translateY(-9px); }
+.nova-card-phones img:nth-child(3) { transform: translateY(10px); }
+.project-visual--nova .visual-note { color: #d5eee4; }
 
 /* Keep every project visual on the left, including the desktop vertical fallback. */
 @media (min-width: 901px) {

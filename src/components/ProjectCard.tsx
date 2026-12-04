@@ -34,6 +34,16 @@ function QuickBiteVisual() {
   return <div className="project-visual project-visual--real project-visual--quickbite"><img src="/images/projects/quickbite/customer/quickbite-1440x900-home.webp" alt="Real QuickBite customer homepage with food imagery" width="1440" height="900" loading="lazy" decoding="async" onError={() => setFailed(true)} /><span className="visual-note">ACTUAL APPLICATION SCREENSHOT</span></div>
 }
 
+function NovaVisual() {
+  const [failed, setFailed] = useState(false)
+  if (failed) return <div className="project-visual project-visual--nova" role="img" aria-label="NOVA screenshot unavailable"><strong>NOVA</strong><small>Android capture unavailable</small></div>
+  return <div className="project-visual project-visual--nova"><div className="nova-card-phones">
+    <img src="/images/projects/nova/previews/03-member-dashboard.png" alt="NOVA member dashboard Android capture" width="600" height="1347" loading="lazy" decoding="async" onError={() => setFailed(true)} />
+    <img src="/images/projects/nova/previews/15-updated-review-analytics.png" alt="NOVA member ratings overview Android capture" width="600" height="1347" loading="lazy" decoding="async" onError={() => setFailed(true)} />
+    <img src="/images/projects/nova/previews/26-admin-moderation.png" alt="NOVA admin review moderation Android capture" width="600" height="1347" loading="lazy" decoding="async" onError={() => setFailed(true)} />
+  </div><span className="visual-note">GENUINE ANDROID CAPTURES</span></div>
+}
+
 type ProjectCardProps = {
   project: Project
   index: number
@@ -56,7 +66,7 @@ export function ProjectCard({ project, index, showcase = false, visualClip, cont
         viewport={{ once: true, amount: 0.16 }}
         transition={{ duration: motionDuration.section, delay: 0.08, ease: motionEase }}
       >
-        {project.id === 'gemora-ai' ? <FeaturedVisual /> : project.id === 'quickbite' ? <QuickBiteVisual /> : project.id === 'airline-reservation' ? <SkylinkVisual /> : <ProjectVisual variant={project.visual} />}
+        {project.id === 'gemora-ai' ? <FeaturedVisual /> : project.id === 'quickbite' ? <QuickBiteVisual /> : project.id === 'gym-management' ? <NovaVisual /> : project.id === 'airline-reservation' ? <SkylinkVisual /> : <ProjectVisual variant={project.visual} />}
       </motion.div>
       <motion.div className="project-content" style={showcase ? { y: contentY ?? 0, opacity: contentOpacity ?? 1 } : undefined}>
         <div className="project-topline">

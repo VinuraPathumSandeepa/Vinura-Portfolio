@@ -17,6 +17,7 @@ import './App.css'
 const GemoraCaseStudy = lazy(() => import('./components/GemoraCaseStudy').then(({ GemoraCaseStudy }) => ({ default: GemoraCaseStudy })))
 const SkylinkCaseStudy = lazy(() => import('./components/SkylinkCaseStudy').then(({ SkylinkCaseStudy }) => ({ default: SkylinkCaseStudy })))
 const QuickBiteCaseStudy = lazy(() => import('./components/QuickBiteCaseStudy').then(({ QuickBiteCaseStudy }) => ({ default: QuickBiteCaseStudy })))
+const NovaCaseStudy = lazy(() => import('./components/NovaCaseStudy').then(({ NovaCaseStudy }) => ({ default: NovaCaseStudy })))
 
 const socialIcons = {
   github: Code2,
@@ -62,12 +63,12 @@ function App() {
   }, [])
 
   useLayoutEffect(() => {
-    if (caseStudy === 'gemora-ai' || caseStudy === 'skylink' || caseStudy === 'quickbite') setCaseStudyMetadata(caseStudy)
+    if (caseStudy === 'gemora-ai' || caseStudy === 'skylink' || caseStudy === 'quickbite' || caseStudy === 'nova-gym') setCaseStudyMetadata(caseStudy)
     else setHomepageCanonical()
   }, [])
 
   useEffect(() => {
-    if (caseStudy === 'gemora-ai' || caseStudy === 'skylink' || caseStudy === 'quickbite') return
+    if (caseStudy === 'gemora-ai' || caseStudy === 'skylink' || caseStudy === 'quickbite' || caseStudy === 'nova-gym') return
     // On a fresh deep link, the browser sees the hash before React has mounted its target.
     const frame = window.requestAnimationFrame(() => {
       const id = window.location.hash.slice(1)
@@ -77,14 +78,14 @@ function App() {
     return () => window.cancelAnimationFrame(frame)
   }, [])
 
-  if (caseStudy === 'gemora-ai' || caseStudy === 'skylink' || caseStudy === 'quickbite') {
+  if (caseStudy === 'gemora-ai' || caseStudy === 'skylink' || caseStudy === 'quickbite' || caseStudy === 'nova-gym') {
     return (
       <div className="site-shell" id="top">
         <a className="skip-link" href="#main">Skip to content</a>
         <Navbar fromCaseStudy />
         <main id="main" className="page-enter">
-          <Suspense fallback={<div className="case-loading" role="status" aria-live="polite">Loading {caseStudy === 'gemora-ai' ? 'GemoraAI' : caseStudy === 'skylink' ? 'Skylink' : 'QuickBite'} case study…</div>}>
-            {caseStudy === 'gemora-ai' ? <GemoraCaseStudy /> : caseStudy === 'skylink' ? <SkylinkCaseStudy /> : <QuickBiteCaseStudy />}
+          <Suspense fallback={<div className="case-loading" role="status" aria-live="polite">Loading {caseStudy === 'gemora-ai' ? 'GemoraAI' : caseStudy === 'skylink' ? 'Skylink' : caseStudy === 'nova-gym' ? 'NOVA' : 'QuickBite'} case study…</div>}>
+            {caseStudy === 'gemora-ai' ? <GemoraCaseStudy /> : caseStudy === 'skylink' ? <SkylinkCaseStudy /> : caseStudy === 'nova-gym' ? <NovaCaseStudy /> : <QuickBiteCaseStudy />}
           </Suspense>
         </main>
         <Footer fromCaseStudy />

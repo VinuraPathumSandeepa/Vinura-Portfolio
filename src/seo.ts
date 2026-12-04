@@ -13,6 +13,10 @@ const caseStudies = {
     title: 'QuickBite Food Delivery System | Vinura Pathum Sandeepa',
     description: 'Explore QuickBite, an individual full-stack food delivery project featuring React, Spring Boot, customer ordering, admin management and delivery workflows.',
   },
+  'nova-gym': {
+    title: 'NOVA Gym Management Case Study | Vinura Pathum Sandeepa',
+    description: 'Explore Vinura Pathum Sandeepa’s Feedback and Rating Management work in NOVA, a group-built React Native gym management app, through genuine Android screenshots.',
+  },
 } as const
 
 function setMeta(selector: string, content: string) {

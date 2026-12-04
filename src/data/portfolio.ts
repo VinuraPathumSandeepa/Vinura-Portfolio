@@ -61,19 +61,19 @@ export const projects: Project[] = [
   },
   {
     id: 'gym-management',
-    title: 'Gym Management System',
+    title: 'NOVA — Gym Management',
     subtitle: 'Feedback and Rating Management',
     type: 'Group Project',
-    summary: 'Member feedback and ratings within a group-built gym management system.',
+    summary: 'A React Native gym management mobile application connecting member, trainer and admin experiences.',
     details: [
-      'Enabled members to submit, update, and view ratings and reviews through REST APIs.',
-      'Implemented secure feedback handling and average rating calculations.',
-      'Integrated API-based text summarization of feedback for trainer and admin review.',
+      'The wider group application includes workout and meal plans, equipment management and activity analytics.',
+      'My Feedback and Rating module covers review submission, reporting, moderation, replies and rating analytics.',
     ],
     contribution: 'Developed the Feedback and Rating Management module.',
-    technologies: ['Full Stack', 'REST APIs', 'Secure Authentication', 'API Integration'],
+    technologies: ['React Native', 'Expo', 'TypeScript', 'Node.js', 'Express', 'MongoDB', 'Mongoose', 'REST APIs', 'JWT'],
     repositoryUrl: null,
     demoUrl: null,
+    caseStudyUrl: '/?case-study=nova-gym',
     visual: 'gym',
   },
   {
@@ -93,6 +93,32 @@ export const projects: Project[] = [
     caseStudyUrl: '/?case-study=skylink',
     visual: 'airline',
   },
+]
+
+export type NovaShot = { id: string; file: string; title: string; caption: string; role: 'Member' | 'Trainer' | 'Admin' | 'Entry'; alt: string }
+
+// Original Android captures are retained for the fullscreen viewer; 600px PNGs serve as lightweight previews.
+export const novaShots: NovaShot[] = [
+  { id: 'splash', file: '01-splash.png', title: 'NOVA splash', caption: 'The Android application entry screen.', role: 'Entry', alt: 'NOVA Fitness Center Android splash screen' },
+  { id: 'login', file: '02-login.png', title: 'Role selection and login', caption: 'Blank role-aware login form; no credentials are shown.', role: 'Entry', alt: 'NOVA role selection and blank login form' },
+  { id: 'member-home', file: '03-member-dashboard.png', title: 'Member dashboard', caption: 'Member fitness overview. The captured dashboard has known text truncation.', role: 'Member', alt: 'NOVA member dashboard with fitness overview cards' },
+  { id: 'workout-plan', file: '06-workout-exercises.png', title: 'Scheduled exercises', caption: 'A workout plan detail with its scheduled exercises; a separate exercise library was not verified.', role: 'Member', alt: 'NOVA workout plan detail showing scheduled exercises' },
+  { id: 'meal-plan', file: '08-meal-plan-details.png', title: 'Meal plan detail', caption: 'Nutrition and daily meal information in the group-built app.', role: 'Member', alt: 'NOVA member meal plan detail and nutrition totals' },
+  { id: 'rating', file: '12-rating-category-selection.png', title: 'Choose a rating', caption: 'A four-star Equipment review category is selected.', role: 'Member', alt: 'NOVA review form with four stars and Equipment category selected' },
+  { id: 'review-ready', file: '13-review-ready-to-submit.png', title: 'Review ready to submit', caption: 'Fictional feedback entered in the Android review form.', role: 'Member', alt: 'NOVA completed review form before submission' },
+  { id: 'review-confirmation', file: '14-review-published.png', title: 'Review submission', caption: 'The Android app confirms review submission.', role: 'Member', alt: 'NOVA review submission confirmation dialog' },
+  { id: 'member-reviews', file: '15-updated-review-analytics.png', title: 'Member review overview', caption: 'Three fictional reviews and a 4.3 average rating appear in the member view.', role: 'Member', alt: 'NOVA member reviews overview showing three reviews and average rating' },
+  { id: 'member-workout', file: '17-member-workout.png', title: 'Workout navigation', caption: 'The member workout area includes equipment navigation.', role: 'Member', alt: 'NOVA member workout area with equipment section' },
+  { id: 'trainer-home', file: '19-trainer-dashboard.png', title: 'Trainer dashboard', caption: 'Trainer overview with fictional demo activity metrics.', role: 'Trainer', alt: 'NOVA trainer dashboard and activity summary' },
+  { id: 'trainer-analytics', file: '20-trainer-analytics.png', title: 'Trainer activity', caption: 'Trainer activity overview and member directory.', role: 'Trainer', alt: 'NOVA trainer analytics and member directory' },
+  { id: 'admin-home', file: '21-admin-dashboard.png', title: 'Admin dashboard', caption: 'The group-built management dashboard links to operational areas.', role: 'Admin', alt: 'NOVA admin management dashboard' },
+  { id: 'admin-reviews', file: '23-admin-review-analytics.png', title: 'Review analytics', caption: 'Admin review metrics and the new Equipment review. This capture predates the second fictional report.', role: 'Admin', alt: 'NOVA admin review metrics and review list' },
+  { id: 'moderation', file: '26-admin-moderation.png', title: 'Moderation and reply', caption: 'A reported review, existing management reply and moderation controls.', role: 'Admin', alt: 'NOVA admin review moderation controls and management reply' },
+  { id: 'equipment', file: '29-admin-equipment-management.png', title: 'Equipment management', caption: 'Three fictional equipment records in the admin area.', role: 'Admin', alt: 'NOVA admin equipment list' },
+  { id: 'progress', file: '30-member-progress.png', title: 'Workout progress', caption: 'One completed 30-minute workout and member progress trend.', role: 'Member', alt: 'NOVA member workout progress trend' },
+  { id: 'report-form', file: '32-member-report-dialog.png', title: 'Report a review', caption: 'Member report categories and an optional note field.', role: 'Member', alt: 'NOVA member report review form' },
+  { id: 'report-confirmation', file: '33-review-report-submitted.png', title: 'Report submitted', caption: 'The app confirms that a fictional review report was submitted.', role: 'Member', alt: 'NOVA review report confirmation dialog' },
+  { id: 'published-review', file: '34-published-equipment-review.png', title: 'Published Equipment review', caption: 'The published fictional review appears in the member list.', role: 'Member', alt: 'NOVA published Equipment review in member list' },
 ]
 
 export type SkylinkScreenshotGroup = 'discovery' | 'booking' | 'payment'
