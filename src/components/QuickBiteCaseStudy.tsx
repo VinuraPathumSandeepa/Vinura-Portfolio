@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, ImageOff, Maximize2, X } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
 import { projects } from '../data/portfolio'
-import { quickbiteById, quickbiteComparisons, quickbiteShots, type QuickBiteDevice, type QuickBiteRole, type QuickBiteShot } from '../data/quickbite'
+import { quickbiteById, quickbiteComparisons, quickbiteLatestShots, quickbiteShots, type QuickBiteDevice, type QuickBiteRole, type QuickBiteShot } from '../data/quickbite'
 import { setCaseStudyMetadata } from '../seo'
 import { Reveal } from './Reveal'
 import './QuickBiteCaseStudy.css'
@@ -33,7 +33,7 @@ const journey = [
 ] as const
 
 const lifecycle = ['CONFIRMED', 'PREPARING', 'READY_FOR_PICKUP', 'ASSIGNED_TO_DELIVERY', 'ACCEPTED_BY_DELIVERY', 'PICKED_UP', 'ON_THE_WAY', 'DELIVERED']
-const filters = ['All', 'Customer', 'Admin', 'Delivery', 'Mobile', 'Tablet'] as const
+const filters = ['Latest', 'Order evidence', 'All', 'Customer', 'Admin', 'Delivery', 'Mobile', 'Tablet'] as const
 type GalleryFilter = typeof filters[number]
 
 function ShotMedia({ image, eager = false, className = '' }: { image: QuickBiteShot; eager?: boolean; className?: string }) {
@@ -57,7 +57,7 @@ export function QuickBiteCaseStudy() {
   const [journeyIndex, setJourneyIndex] = useState(0)
   const [comparisonIndex, setComparisonIndex] = useState(0)
   const [device, setDevice] = useState<QuickBiteDevice>(() => window.matchMedia('(max-width: 700px)').matches ? 'mobile' : 'desktop')
-  const [filter, setFilter] = useState<GalleryFilter>('All')
+  const [filter, setFilter] = useState<GalleryFilter>('Latest')
   const [visibleCount, setVisibleCount] = useState(6)
   const [viewerIndex, setViewerIndex] = useState<number | null>(null)
   const isViewerOpen = viewerIndex !== null
@@ -67,7 +67,7 @@ export function QuickBiteCaseStudy() {
   const selectedImage = viewerIndex === null ? null : quickbiteShots[viewerIndex]
   const comparison = quickbiteComparisons[comparisonIndex]
   const comparisonImages = comparison.shots.map((id) => quickbiteById[id])
-  const filtered = quickbiteShots.filter((image) => filter === 'All' || image.role === filter.toLowerCase() || image.device === filter.toLowerCase())
+  const filtered = quickbiteShots.filter((image) => filter === 'All' || (filter === 'Latest' && image.id.startsWith('latest-')) || (filter === 'Order evidence' && !image.id.startsWith('latest-')) || image.role === filter.toLowerCase() || image.device === filter.toLowerCase())
 
   useEffect(() => { setCaseStudyMetadata('quickbite') }, [])
   useEffect(() => {
@@ -114,10 +114,17 @@ export function QuickBiteCaseStudy() {
         <p className="case-hero-intro">An individual, AI-assisted engineering project spanning a responsive React storefront, Java 25 Spring Boot API, protected operations and an order lifecycle. I made the architecture and security decisions, implemented the system, tested it and deployed its frontend and API.</p>
         <div className="case-actions">{project.demoUrl && <a className="button button--primary" href={project.demoUrl} target="_blank" rel="noopener noreferrer">Live demo <ArrowUpRight size={17} aria-hidden="true" /></a>}{project.repositoryUrl && <a className="button case-button--outline" href={project.repositoryUrl} target="_blank" rel="noopener noreferrer">GitHub repository <ArrowUpRight size={17} aria-hidden="true" /></a>}</div>
       </Reveal>
-      <Reveal className="qb-hero-media" delay={0.08}><div className="qb-hero-screen"><ShotMedia image={quickbiteById['home-desktop']} eager /></div><div className="qb-hero-phone"><ShotMedia image={quickbiteById['home-mobile']} /></div><p>GENUINE QUICKBITE APPLICATION CAPTURES · DESKTOP + MOBILE</p></Reveal>
+      <Reveal className="qb-hero-media" delay={0.08}><div className="qb-hero-screen"><ShotMedia image={quickbiteById['latest-home-banner']} eager /></div><div className="qb-hero-phone"><ShotMedia image={quickbiteById['latest-beyond-mobile']} /></div><p>GENUINE CURRENT-UI CAPTURES · HOMEPAGE FEATURE + MOBILE STORY</p></Reveal>
     </section>
 
     <div className="case-meta"><div className="section-shell case-meta-inner"><div><span>OWNERSHIP</span><strong>Independently developed</strong></div><div><span>APPLICATION</span><strong>Customer · Admin · Delivery</strong></div><div><span>EVIDENCE</span><strong>9 QA viewports · 1 local order journey</strong></div></div></div>
+
+    <section className="case-section section-shell" aria-labelledby="qb-latest"><SectionIntro number="00" label="CURRENT INTERFACE" title="A fuller experience around the order." id="qb-latest">These are genuine Chrome captures from local visual QA of the newer interface. The public Login, Register and Beyond the Bite routes were also checked on the live site. Protected screens use fictional demo data.</SectionIntro><div className="qb-latest-grid">{[
+      ['latest-beyond-desktop', 'FOOD STORY', 'A scroll-driven, four-chapter presentation, with a dedicated mobile composition.'],
+      ['latest-login', 'ACCOUNT ENTRY', 'Cinematic glass-like Login and Register, with a customer or Delivery choice.'],
+      ['latest-profile', 'PERSONALIZATION', 'Profile avatars or photos, account settings, and Light, Dark or System appearance.'],
+      ['latest-admin', 'ROLE-AWARE OPERATIONS', 'Customer, Admin and Delivery dashboards connect orders, notifications and delivery work.'],
+    ].map(([id, label, copy]) => <article key={id}><div>{previewButton(quickbiteById[id], 'Inspect capture')}</div><span>{label}</span><h3>{quickbiteById[id].title}</h3><p>{copy}</p></article>)}</div><a className="qb-latest-gallery-link" href="#qb-gallery" onClick={() => { setFilter('Latest'); setVisibleCount(6) }}>Browse all {quickbiteLatestShots.length} current-UI captures <ArrowRight size={16} aria-hidden="true" /></a></section>
 
     <section className="case-section section-shell" aria-labelledby="qb-overview"><SectionIntro number="01" label="PROJECT OVERVIEW" title="One application, three perspectives." id="qb-overview">A customer-facing storefront, protected operations screens and a Spring Boot API support the same persistent order lifecycle. The captures show fictional data from an isolated local H2 environment.</SectionIntro><div className="case-two-column"><Reveal className="case-editorial-card"><span className="case-card-label">INDIVIDUAL BUILD</span><h3>Frontend through persistence.</h3><p>I implemented the React interfaces, REST controllers, service and repository layers, validation, access control, persistence and deployment configuration.</p></Reveal><Reveal className="case-editorial-card" delay={0.08}><span className="case-card-label">DOCUMENTED QA</span><h3>An order with a traceable outcome.</h3><p>A fictional two-item cash-on-delivery order was created and completed through local authenticated APIs. Delivery reached DELIVERED; payment remained PENDING.</p></Reveal></div></section>
 
@@ -164,7 +171,7 @@ export function QuickBiteCaseStudy() {
 
     <section className="case-section case-section--soft" aria-labelledby="qb-deployment"><div className="section-shell"><SectionIntro number="10" label="DEPLOYMENT" title="A compact cloud footprint." id="qb-deployment">The public frontend, API health endpoint and repository were reachable during this review. HTTP 200 is not proof of a production checkout.</SectionIntro><div className="qb-deployment-flow"><div><span>01 / BROWSER</span><strong>Customer · Admin · Delivery</strong></div><div><span>02 / VERCEL</span><strong>React frontend</strong></div><div><span>03 / AZURE APP SERVICE</span><strong>Spring Boot API</strong></div><div><span>04 / TIDB CLOUD</span><strong>MySQL-compatible database</strong></div></div><p className="qb-local-note"><strong>LOCAL DEMONSTRATION</strong> React frontend + Spring Boot API + disposable H2 database. The later TiDB checkout locking fix was not exercised in that screenshot run.</p></div></section>
 
-    <section className="case-section section-shell" id="qb-gallery" aria-labelledby="qb-gallery-title"><SectionIntro number="11" label="APPLICATION GALLERY" title="Inside the real application." id="qb-gallery-title">Browse 25 approved captures by role or device. WebP previews keep the page light; the original PNG opens only in the viewer.</SectionIntro><div className="qb-filters" aria-label="Screenshot filters">{filters.map((item) => <button type="button" key={item} aria-pressed={filter === item} onClick={() => { setFilter(item); setVisibleCount(6) }}>{item}</button>)}</div><p className="qb-gallery-count" aria-live="polite">Showing {Math.min(visibleCount, filtered.length)} of {filtered.length} {filter.toLowerCase()} screenshots</p><div className="qb-gallery-grid">{filtered.slice(0, visibleCount).map((image) => <figure key={image.id}><div>{previewButton(image)}<span className="qb-gallery-tag">{image.role} / {image.device}</span></div><figcaption><strong>{image.title}</strong><span>{image.caption}</span></figcaption></figure>)}</div>{visibleCount < filtered.length && <button className="qb-load-more" type="button" onClick={() => setVisibleCount((count) => count + 6)}>Show more screenshots <ArrowRight size={16} aria-hidden="true" /></button>}</section>
+    <section className="case-section section-shell" id="qb-gallery" aria-labelledby="qb-gallery-title"><SectionIntro number="11" label="APPLICATION GALLERY" title="Inside the real application." id="qb-gallery-title">Browse current-interface captures and the earlier isolated order journey. Newer captures are WebP; older original PNGs open only in the viewer.</SectionIntro><div className="qb-filters" aria-label="Screenshot filters">{filters.map((item) => <button type="button" key={item} aria-pressed={filter === item} onClick={() => { setFilter(item); setVisibleCount(6) }}>{item}</button>)}</div><p className="qb-gallery-count" aria-live="polite">Showing {Math.min(visibleCount, filtered.length)} of {filtered.length} screenshots · {filter}</p><div className="qb-gallery-grid">{filtered.slice(0, visibleCount).map((image) => <figure key={image.id}><div>{previewButton(image)}<span className="qb-gallery-tag">{image.role} / {image.device}</span></div><figcaption><strong>{image.title}</strong><span>{image.caption}</span></figcaption></figure>)}</div>{visibleCount < filtered.length && <button className="qb-load-more" type="button" onClick={() => setVisibleCount((count) => count + 6)}>Show more screenshots <ArrowRight size={16} aria-hidden="true" /></button>}</section>
 
     <dialog className="case-lightbox qb-lightbox" ref={dialogRef} aria-labelledby="qb-lightbox-title" onClose={() => { setViewerIndex(null); triggerRef.current?.focus() }} onClick={(event) => { if (event.target === event.currentTarget) closeViewer() }} onKeyDown={(event) => { if (event.key === 'ArrowLeft') { event.preventDefault(); changeViewer(-1) } else if (event.key === 'ArrowRight') { event.preventDefault(); changeViewer(1) } }}>
       {selectedImage && <div className="case-lightbox-content"><div className="case-lightbox-header"><div><span>QUICKBITE / IMAGE {String(viewerIndex! + 1).padStart(2, '0')} OF {quickbiteShots.length}</span><h2 id="qb-lightbox-title">{selectedImage.title}</h2></div><button type="button" className="case-lightbox-close" aria-label="Close image preview" onClick={closeViewer}><X size={22} aria-hidden="true" /></button></div><div className="qb-lightbox-image"><img src={selectedImage.original} alt={selectedImage.title} width={selectedImage.width} height={selectedImage.height} /></div><div className="qb-lightbox-footer"><p>{selectedImage.caption}</p><div><button type="button" onClick={() => changeViewer(-1)} aria-label="Previous screenshot"><ChevronLeft size={20} aria-hidden="true" /></button><button type="button" onClick={() => changeViewer(1)} aria-label="Next screenshot"><ChevronRight size={20} aria-hidden="true" /></button></div></div></div>}

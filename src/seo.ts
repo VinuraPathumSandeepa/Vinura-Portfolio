@@ -11,7 +11,7 @@ const caseStudies = {
   },
   quickbite: {
     title: 'QuickBite Food Delivery System | Vinura Pathum Sandeepa',
-    description: 'Explore QuickBite, an individual full-stack food delivery project featuring React, Spring Boot, customer ordering, admin management and delivery workflows.',
+    description: 'Explore QuickBite, Vinura Pathum Sandeepa’s individual React and Spring Boot project, including architecture, security, ordering and current interface captures.',
   },
   'nova-gym': {
     title: 'NOVA Gym Management Case Study | Vinura Pathum Sandeepa',

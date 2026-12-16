@@ -47,9 +47,9 @@ export const projects: Project[] = [
     id: 'quickbite',
     title: 'QuickBite — Food Delivery System',
     type: 'Individual Project',
-    summary: 'An independently developed full-stack application connecting customer ordering, admin operations and delivery workflows.',
+    summary: 'An individual, AI-assisted full-stack project with a responsive food experience, protected role dashboards and an order lifecycle.',
     details: [
-      'Built responsive React interfaces for three roles and a Spring Boot REST API with persistent order states.',
+      'Built React interfaces for discovery, accounts, ordering and three roles, backed by a Java 25 Spring Boot REST API.',
       'The documented local order journey reached delivery; cash on delivery remained pending.',
     ],
     technologies: ['React', 'Java 25', 'Spring Boot 4', 'REST APIs', 'JPA/Hibernate'],

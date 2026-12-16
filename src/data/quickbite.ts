@@ -20,9 +20,32 @@ function shot(id: string, file: string, title: string, caption: string, role: Qu
   return { id, title, caption, role, device, preview: `${base}${file.replace(/\.png$/, '.webp')}`, original: `${base}${file}`, width, height }
 }
 
+function latestShot(id: string, file: string, title: string, caption: string, role: QuickBiteRole, device: QuickBiteDevice, width: number, height: number): QuickBiteShot {
+  const src = `${base}latest/${file}`
+  return { id: `latest-${id}`, title, caption, role, device, preview: src, original: src, width, height }
+}
+
+// Genuine Chrome QA captures of the newer interface. Protected views use fictional
+// mock or isolated demo data; these images do not establish production account access.
+export const quickbiteLatestShots: QuickBiteShot[] = [
+  latestShot('home-banner', 'home-banner.webp', 'Beyond the Bite homepage feature', 'Current homepage feature promoting the scroll-driven experience; captured in local Chrome.', 'customer', 'desktop', 1366, 900),
+  latestShot('beyond-desktop', 'beyond-desktop.webp', 'Beyond the Bite · desktop', 'The genuine four-chapter burger story at desktop width.', 'customer', 'desktop', 1366, 900),
+  latestShot('beyond-mobile', 'beyond-mobile.webp', 'Beyond the Bite · mobile dark', 'The same scroll-driven story in a mobile Dark theme capture.', 'customer', 'mobile', 390, 844),
+  latestShot('login', 'login-desktop.webp', 'Cinematic Login', 'The glass-like sign-in screen, captured with empty fields.', 'customer', 'desktop', 1366, 900),
+  latestShot('register', 'register-mobile.webp', 'Mobile Register · dark', 'Customer and Delivery account choices with optional profile customization; no credentials entered.', 'customer', 'mobile', 390, 1449),
+  latestShot('profile', 'profile-mobile.webp', 'Profile settings', 'Fictional demo account settings and avatar or photo controls from local QA.', 'customer', 'mobile', 390, 2996),
+  latestShot('appearance', 'appearance-mobile.webp', 'Appearance settings', 'Light, Dark and System theme options in the account drawer.', 'customer', 'mobile', 390, 844),
+  latestShot('customer', 'customer-mobile.webp', 'Customer dashboard', 'A mobile customer view from fictional-data theme QA.', 'customer', 'mobile', 390, 844),
+  latestShot('admin', 'admin-mobile.webp', 'Admin dashboard', 'A mobile admin view with fictional local values, not commercial metrics.', 'admin', 'mobile', 390, 844),
+  latestShot('delivery', 'delivery-mobile.webp', 'Delivery dashboard', 'A mobile Delivery view from isolated QA; vehicle fields show a known display issue.', 'delivery', 'mobile', 390, 844),
+  latestShot('checkout', 'checkout-mobile.webp', 'Checkout · light theme', 'Fictional cart and checkout details in local theme QA; no payment was collected.', 'customer', 'mobile', 390, 900),
+  latestShot('orders', 'orders-mobile.webp', 'Admin orders · dark theme', 'Admin order management with fictional records in local QA.', 'admin', 'mobile', 390, 900),
+]
+
 // Approved captures from the isolated fictional H2 demonstration. The originals
 // are requested only when an image preview opens; normal page views use WebP.
 export const quickbiteShots: QuickBiteShot[] = [
+  ...quickbiteLatestShots,
   shot('home-desktop', 'customer/quickbite-1440x900-home.png', 'Customer home · desktop', 'The real QuickBite home and public navigation. Its 30-minute promotional graphic is not a measured delivery statistic.', 'customer', 'desktop'),
   shot('menu-desktop', 'customer/quickbite-1440x900-food-menu.png', 'Food menu · desktop', 'The catalog displays food imagery, categories, prices and Add to Cart controls.', 'customer', 'desktop'),
   shot('cart-desktop', 'customer/quickbite-desktop-cart.png', 'Cart · desktop', 'Two fictional items total Rs. 3,200.00 before checkout.', 'customer', 'desktop'),
