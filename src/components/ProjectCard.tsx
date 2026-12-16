@@ -31,7 +31,7 @@ function SkylinkVisual() {
 function QuickBiteVisual() {
   const [failed, setFailed] = useState(false)
   if (failed) return <div className="project-visual project-visual--quickbite-fallback" role="img" aria-label="QuickBite screenshot unavailable"><strong>QuickBite</strong><small>Application screenshot unavailable</small></div>
-  return <div className="project-visual project-visual--real project-visual--quickbite"><img src="/images/projects/quickbite/customer/quickbite-1440x900-home.webp" alt="Real QuickBite customer homepage with food imagery" width="1440" height="900" loading="lazy" decoding="async" onError={() => setFailed(true)} /><span className="visual-note">ACTUAL APPLICATION SCREENSHOT</span></div>
+  return <div className="project-visual project-visual--real project-visual--quickbite"><img src="/images/projects/quickbite/latest/beyond-desktop.webp" alt="QuickBite Beyond the Bite desktop experience from genuine Chrome capture" width="1366" height="900" loading="lazy" decoding="async" onError={() => setFailed(true)} /><span className="visual-note">ACTUAL APPLICATION SCREENSHOT</span></div>
 }
 
 function NovaVisual() {
